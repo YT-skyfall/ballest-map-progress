@@ -1,0 +1,11 @@
+[meta]
+name = "Map Progress"
+version = "0.1.3"
+author = "YT-skyfall"
+description = "A compact race progress bar that follows a replay route and keeps progress through checkpoint respawns."
+min_host = "0.40.2"
+icon = "icon.png"
+
+[script]
+files = ["main.as"]
+timeout = 50
