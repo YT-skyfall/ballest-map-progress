@@ -1,31 +1,38 @@
+<div align="center">
+
+<img src="icon.png" alt="Map Progress icon" width="96">
+
 # Map Progress
 
-A small, native-style progress bar for **Ballest of Them All**. It sits below the race timer, using the game's own font and lime accent.
+**See how far you've made it through a map.**
+
+A community-made plugin for **Ballest of Them All** that adds a rounded progress bar below the race timer.
+
+**Plugin Manager 0.40.2+ · Version 0.1.3**
+
+</div>
 
 ![Map Progress during a race](screenshot.png)
 
-## What it does
+## Features
 
-- Estimates course progress from the distance along an available leaderboard replay, preferring your own replay when possible.
-- Displays checkpoint markers along the reference route and returns to the last checkpoint's position after a fall or checkpoint respawn.
-- Holds progress when the route is unclear and can rejoin an unambiguous reference after a shortcut.
-- On a map without a usable replay, shows checkpoints collected out of the checkpoints plus finish. On a checkpointless map, the bar stays hidden until a reference is available.
-- A clean complete run can provide a reference for the most recently cached map, including unpublished maps. A failed or partial attempt is not saved as a complete route.
-- Displays 100% on a confirmed native finish and resets when a genuinely new attempt starts.
-
-**Progress is an estimate of the reference route, not an official game completion statistic.** Alternate routes, looping tracks, teleporters or maps edited after recording a reference can make the estimate less accurate. It does not change ball movement, race time, checkpoints, medals or leaderboard eligibility.
+- Shows your estimated progress as a percentage of the map using an available replay route.
+- Marks checkpoints and restores progress when you respawn at one.
+- Resets to 0% on a new attempt and shows 100% when you finish.
+- Matches Ballest's HUD, with adjustable width and position.
+- Automatically hides outside races, when paused, and when watching replays.
 
 ## Installation
 
-Requires [Ballest Plugin Manager](https://github.com/AnythingGoes-ballest/ballest-plugin-manager) version **0.40.2 or later**.
+Requires [Ballest Plugin Manager](https://github.com/AnythingGoes-ballest/ballest-plugin-manager) **0.40.2 or newer**.
 
-Once accepted into the Plugin Manager registry, search for **Map Progress** under Plugins → Browse. Until then, for local testing only, extract the source folder to the game's `Ballest/Binaries/Win64/plugins/map-progress` directory and restart the game.
+Once the plugin is approved, you can install it from **Plugins → Browse** in Ballest.
 
-The public listing is not yet live.
+For manual installation, download the source from the [v0.1.3 tag](https://github.com/YT-skyfall/ballest-map-progress/tree/v0.1.3). Place `info.toml`, `main.as`, and `icon.png` in `Ballest/Binaries/Win64/plugins/map-progress`, then restart the game.
 
 ## Settings
 
-Open Plugins → Settings → Map Progress.
+Open **Plugins → Settings → Map Progress**.
 
 | Setting | Default |
 | --- | --- |
@@ -35,14 +42,14 @@ Open Plugins → Settings → Map Progress.
 | Show checkpoint marks | On |
 | Debug logging | Off |
 
-The bar is automatically hidden outside a race, while paused, in the editor, and while viewing a replay. Move it lower with Vertical offset if you use other HUD overlays.
+## How progress is calculated
 
-## Compatibility and data
+The bar estimates distance along an available replay route, preferring your own replay when available. Without one, it falls back to checkpoints. On a map with no checkpoints or reference route, it stays hidden until a clean completed run can supply a route.
 
-Uses only the public Plugin Manager scripting API. No separate executable, DLL, custom server, external network permissions, or dependency plugins. Reuses the manager's Steam replay data when available; it avoids replacing an unrelated or in-flight ghost selection. At most one clean locally recorded route is cached in the plugin's own storage. Disable the plugin whenever you want.
+Results are estimates, so alternate routes, shortcuts, loops and teleporters can affect accuracy. The plugin remembers a single local reference route. It does not modify gameplay, medals, race times or leaderboards, and requires no separate DLL, server or additional plugins.
 
 ## Feedback
 
-When reporting a problem, include the map name or Workshop link, the plugin and Plugin Manager versions, and whether it happened during a restart, fall, checkpoint respawn, alternate route, or finish. If useful, turn on Debug logging and include relevant Map Progress lines from the Plugin Manager console. Do not send private logs or Steam credentials.
+If you find a bug, open an issue with the map name or Workshop link, your Plugin Manager version and what happened.
 
-Independent community plugin by YT-skyfall. Not an official game feature.
+Licensed under [MIT](LICENSE). Made by YT-skyfall.

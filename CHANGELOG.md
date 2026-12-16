@@ -8,7 +8,6 @@
 - Anchor a reference that arrives after a checkpoint has already been reached.
 - Preserve the end of long locally recorded routes via progressive sample decimation.
 - Avoid caching runs when enabled partway through; stop tracking when disabled; debug logging is opt-in.
-- Add public-facing metadata, README, original icon and screenshot.
 
 ## 0.1.2
 
